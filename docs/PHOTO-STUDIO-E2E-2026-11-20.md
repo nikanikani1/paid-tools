@@ -74,3 +74,18 @@ Waffo live 产品：
 - YardCanvas: Modern / Japanese / Cottage / Low-water 各一张真实生成预览，来自同一 demo yard 输入。
 - HueMirror: Warm blonde / Copper / Blue-black / Pastel 各一张真实生成预览，来自同一 AI demo selfie。
 - Style cards 标注 `AI preview`，底部说明“style previews use the same demo input and are AI-generated; not customer work”。
+
+## 7. 真实支付 E2E + 退款（2026-11-22）
+
+两笔真实支付已由用户完成，应用侧验证：
+
+| 站 | 应用订单号 | Waffo paymentId | 金额 | 生成结果 | 退款 |
+|---|---|---|---:|---|---|
+| YardCanvas | `ord_mwrc4ewu_j9b8ugw` | `PAY_3luXmgYHKSXV5LMtLzQq5W` | $9.00 | 4/4 PNG | `TKT_4K7PS0epJferSLKxFRCFqh` / `REF_1mmcBGoi0PTzpDOfq17NUl` succeeded |
+| HueMirror | `ord_mwrc4gll_hyy16ou` | `PAY_5im0m2WuNlVAiCWJLgs1cp` | $4.90 | 4/4 PNG | `TKT_4NGPPMLB9QhUlQCaoU88Wx` / `REF_3UlQsOWLGjjlqq9GeEKYqb` succeeded |
+
+- 订单 `paid` → 额度 4 → 生成后 `unitsUsed=4 / remaining=0`；
+- 两单分别 4 张 `concept-N.png` / `look-N.png`；
+- Waffo refund tickets 均 `succeeded`，金额正确，退款已原路返回；
+- 发现退款后的迟到 `order.completed` webhook 可能把已退款订单改回 paid；已加 guard：`already_refunded` 时跳过 `orderCompleted`，并重新部署两站；
+- 测试订单状态最终均为 `refunded`。

@@ -78,6 +78,11 @@ export async function POST(req: Request) {
   const paid = ACTIVE.has(type) || ["paid", "completed", "succeeded"].includes(status);
   if (!paid) return NextResponse.json({ ok: true, skipped: type || status || "unknown_event" });
 
+  // A late order.completed retry must never flip an already-refunded order back to paid.
+  if (order.status === "refunded") {
+    return NextResponse.json({ ok: true, orderId, skipped: "already_refunded" });
+  }
+
   const updated = await markOrderPaid(site, orderId, {
     providerOrderId: typeof event.data?.orderId === "string" ? event.data.orderId : undefined,
     email: event.data?.buyerEmail,
