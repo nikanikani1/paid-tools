@@ -89,3 +89,13 @@
   - `https://gethuemirror.com/api/webhooks/waffo`
 - `NEXT_PUBLIC_SITE_URL` Worker secrets 已更新为新域名；
 - 仍待办：Cloudflare Email Routing（branded support 邮箱）、GSC 域名资源、R2 lifecycle 新前缀。
+
+## Email Routing 已完成（2026-11-22）
+
+- 两个 zone 已启用 Email Routing；
+- 目标地址 `wanghaotiannika@gmail.com` 已是 **Verified**；
+- 已创建路由：
+  - `support@getyardcanvas.com` → Gmail
+  - `support@gethuemirror.com` → Gmail
+- 站内支持邮箱已切到上述两个地址；
+- MX/SPF/DKIM 由 Cloudflare Email Routing 自动配置。

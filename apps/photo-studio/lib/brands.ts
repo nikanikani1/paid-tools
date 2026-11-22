@@ -60,7 +60,7 @@ const LANDSCAPE: BrandConfig = {
   paper: "#f4f1e8",
   ink: "#1c241d",
   legalName: "YardCanvas",
-  supportEmail: "wanghaotiannika@gmail.com",
+  supportEmail: "support@getyardcanvas.com",
   gscVerification: "XPzFurBEt-JHxT-OLRkg2B8lq45g3Rrz005yy3zmw9I",
 };
 
@@ -90,7 +90,7 @@ const HAIR: BrandConfig = {
   paper: "#f8f2f3",
   ink: "#2a1b20",
   legalName: "HueMirror",
-  supportEmail: "wanghaotiannika@gmail.com",
+  supportEmail: "support@gethuemirror.com",
   gscVerification: "mxUs6IFcDaRwnt78w7OK1e5Tcv_7RooPq3-2EbmTL0k",
 };
 

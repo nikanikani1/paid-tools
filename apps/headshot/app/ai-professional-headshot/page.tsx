@@ -18,9 +18,9 @@ import { STYLE_DETAILS } from "../lib/site";
 import { breadcrumbJsonLd, buildMetadata, faqPageJsonLd, productJsonLd } from "../lib/seo";
 
 export const metadata: Metadata = buildMetadata({
-  title: "AI Professional Headshot — Business-Ready Portraits in Minutes",
+  title: "AI Professional Headshot — Business-Ready in Minutes",
   description:
-    "Get a professional headshot without a studio booking. Upload 5 selfies, choose a corporate preset and download a paid set of business-ready portraits for LinkedIn, résumés and press pages.",
+    "Get a professional headshot without a studio booking: upload selfies, pick a corporate preset and download business-ready portraits for LinkedIn and résumés.",
   path: "/ai-professional-headshot",
   keywords: [
     "ai professional headshot",
