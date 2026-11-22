@@ -137,7 +137,7 @@ const SITES = [
     versionService: "headshot",
     gatePath: "/api/orders",
     gateBody: JSON.stringify({ files: 3, images: 5 }),
-    sitemapUrls: 16,
+    sitemapUrls: 15,
     knownOrder: env("MONITOR_KNOWN_ORDER_HEADSHOT") || "",
     pricingMust: ["Sample Pack", "5 headshots", "Coming soon"],
     pricingMustNot: [],
