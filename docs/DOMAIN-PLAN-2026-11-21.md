@@ -99,3 +99,12 @@
   - `support@gethuemirror.com` → Gmail
 - 站内支持邮箱已切到上述两个地址；
 - MX/SPF/DKIM 由 Cloudflare Email Routing 自动配置。
+
+## 邮箱发送验证（2026-11-23）
+
+- 从 Gmail 发测试邮件到 `support@getyardcanvas.com` 和 `support@gethuemirror.com`；
+- Cloudflare Email Routing Activity log：
+  - getyardcanvas.com：该邮件状态 **Forwarded**；
+  - gethuemirror.com：Activity log 已出现同一封测试邮件；
+- Gmail 中会出现 “Missing email … Some email clients, such as Gmail, deduplicate emails” 提示：因为发件人和收件人落到同一个 Gmail 账号，Gmail 会去重，不是路由失败；
+- MX 记录已生效，两个 support 路由均存在。
