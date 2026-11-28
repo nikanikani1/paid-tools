@@ -25,7 +25,7 @@ permissions:
 
 jobs:
   verify:
-    name: install + typecheck + build (voice, headshot)
+    name: install + typecheck + build (voice, headshot, photo)
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
@@ -48,6 +48,11 @@ jobs:
 
       - name: Install (npm ci)
         run: npm ci --no-audit --no-fund
+
+      # Prisma client：apps 通过 @paid/core 引用生成物，必须先生成；
+      # 只读 schema，不连数据库，不需要任何 secret。
+      - name: Generate Prisma client
+        run: npm run db:generate
 
       - name: Typecheck (both apps)
         run: npm run typecheck
