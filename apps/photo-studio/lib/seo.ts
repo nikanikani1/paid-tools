@@ -105,6 +105,7 @@ export function productJsonLd(opts: { name: string; description: string; path?: 
     name: opts.name,
     description: opts.description,
     url: absoluteUrl(path),
+    image: absoluteUrl(BRAND.kind === "landscape" ? "/og/landscape.png" : "/og/hair.png"),
     brand: { "@type": "Brand", name: SITE_NAME },
     offers: {
       "@type": "Offer",
