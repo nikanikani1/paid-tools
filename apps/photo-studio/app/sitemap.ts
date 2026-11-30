@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/seo";
+import { BRAND } from "@/lib/brands";
 import { STYLE_PAGES } from "@/lib/style-pages";
+import { GUIDES } from "@/lib/guides";
 
 const BASE_ENTRIES: { path: string; priority: number; changeFrequency: "weekly" | "monthly" | "yearly" }[] = [
   { path: "/", priority: 1, changeFrequency: "weekly" },
@@ -17,7 +19,9 @@ const STYLE_ENTRIES = STYLE_PAGES.map((page) => ({
   changeFrequency: "monthly" as const,
 }));
 
-const ENTRIES = [...BASE_ENTRIES, ...STYLE_ENTRIES];
+const GUIDE_ENTRIES = BRAND.kind === "haircolor" ? GUIDES.map((g) => ({ path: "/guides/" + g.slug, priority: 0.75, changeFrequency: "monthly" as const })) : [];
+
+const ENTRIES = [...BASE_ENTRIES, ...STYLE_ENTRIES, ...GUIDE_ENTRIES];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date("2026-11-22T00:00:00.000Z");
